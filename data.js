@@ -106,7 +106,7 @@ const portfolioData = {
             description: "Next-Generation AI Platform for digital forensics, automated evidence analysis, suspect network graph visualization, and crime scene reconstruction.",
             image: "./ai_crime_investigator.jpg",
             tags: ["AI Platform", "Digital Forensics", "Python", "Computer Vision", "Machine Learning"],
-            link: "https://github.com/rkiranmayisai/AI-Digital-Crime-Scene-Investigator"
+            link: "https://github.com/rkiranmayisai/AI-Crime-Scene-Investigator"
         }
     ],
     education: [
@@ -244,7 +244,7 @@ const portfolioData = {
             title: "AI Digital Crime Scene Investigator (Next-Generation AI Platform)",
             description: "Next-Generation AI Platform for digital forensics, automated evidence collection, suspect link graph analysis, and crime scene pattern recognition.",
             image: "./ai_crime_investigator.jpg",
-            link: "https://rkiranmayisai.github.io/AI-Digital-Crime-Scene-Investigator/"
+            link: "https://rkiranmayisai.github.io/AI-Crime-Scene-Investigator/"
         },
         {
             title: "Brain Tumor Classifications",
