@@ -99,6 +99,14 @@ const portfolioData = {
             image: "./global_sales_dashboard.png",
             tags: ["Power BI", "Data Analytics", "Power Query", "Data Modeling"],
             link: "https://github.com/rkiranmayisai/FUTURE_DS_01"
+        },
+        {
+            id: "07",
+            title: "AI Digital Crime Scene Investigator",
+            description: "Next-Generation AI Platform for digital forensics, automated evidence analysis, suspect network graph visualization, and crime scene reconstruction.",
+            image: "./ai_crime_investigator.jpg",
+            tags: ["AI Platform", "Digital Forensics", "Python", "Computer Vision", "Machine Learning"],
+            link: "https://github.com/rkiranmayisai/AI-Digital-Crime-Scene-Investigator"
         }
     ],
     education: [
@@ -232,6 +240,12 @@ const portfolioData = {
         }
     ],
     websites: [
+        {
+            title: "AI Digital Crime Scene Investigator",
+            description: "Next-Generation AI Platform for digital forensics, automated evidence collection, suspect link graph analysis, and crime scene pattern recognition.",
+            image: "./ai_crime_investigator.jpg",
+            link: "https://rkiranmayisai.github.io/AI-Digital-Crime-Scene-Investigator/"
+        },
         {
             title: "Brain Tumor Classifications",
             description: "A web-based classification tool that utilizes deep learning models to identify and classify brain tumor types from MRI scans.",
