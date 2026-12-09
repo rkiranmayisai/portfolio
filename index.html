@@ -37,10 +37,11 @@
                 <li><a href="#bootcamp">Bootcamp</a></li>
                 <li><a href="#websites">Website</a></li>
                 <li><a href="#certifications">Certifications</a></li>
+                <li><a href="./resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <a href="#contact" class="btn btn-primary contact-btn">Contact me</a>
-            <div class="menu-toggle">
+            <div class="menu-toggle" aria-label="Toggle navigation" role="button" tabindex="0">
                 <i class="fas fa-bars"></i>
             </div>
         </div>
@@ -57,7 +58,9 @@
                 <h1 class="hero-title">I'm <span class="highlight" id="hero-name">Reddy Kiranmayi</span></h1>
                 <h2 class="hero-subtitle">I'm a <span id="typed"></span></h2>
                 <div class="hero-cta">
-                    <a href="#" class="btn btn-secondary" id="resume-link" target="_blank">My resume</a>
+                    <a href="#projects" class="btn btn-primary">Explore Flagship Projects</a>
+                    <a href="./resume.pdf" class="btn btn-secondary" id="resume-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> View Resume</a>
+                    <a href="./resume.pdf" class="btn btn-outline" id="resume-download-link" download="Reddy_Kiranmayi_Resume.pdf"><i class="fas fa-download"></i> Download PDF</a>
                 </div>
             </div>
         </section>
@@ -109,6 +112,11 @@
         <section id="projects" class="projects section-padding">
             <div class="container">
                 <h2 class="section-title"><span class="title-logo">P</span>rojects</h2>
+                <div class="role-filter-bar" id="project-role-filters" aria-label="Filter projects by role focus">
+                    <button type="button" class="role-filter-btn active" data-role-filter="all">All Featured (Strongest First)</button>
+                    <button type="button" class="role-filter-btn" data-role-filter="data-analyst">Data Analyst Track</button>
+                    <button type="button" class="role-filter-btn" data-role-filter="applied-ai">Applied AI Track</button>
+                </div>
                 <div class="projects-grid" id="projects-grid">
                     <!-- Projects injected here -->
                 </div>
@@ -159,40 +167,16 @@
                     <div class="contact-form-col">
                         <form id="portfolio-contact-form" class="contact-form">
                             <div class="form-group">
-                                <div class="input-like-wrapper">
-                                    <div class="input-field-wrap">
-                                        <label for="name">Your Name</label>
-                                        <input type="text" id="name" name="name" required placeholder="Enter Your Name">
-                                    </div>
-                                    <button type="button" class="like-btn" id="like-name" aria-label="Like Name field" onclick="toggleLike(this)">
-                                        <i class="fas fa-thumbs-up"></i>
-                                        <span class="like-count">0</span>
-                                    </button>
-                                </div>
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter Your Name">
                             </div>
                             <div class="form-group">
-                                <div class="input-like-wrapper">
-                                    <div class="input-field-wrap">
-                                        <label for="email">Your Email</label>
-                                        <input type="email" id="email" name="email" required placeholder="Enter Your Email">
-                                    </div>
-                                    <button type="button" class="like-btn" id="like-email" aria-label="Like Email field" onclick="toggleLike(this)">
-                                        <i class="fas fa-thumbs-up"></i>
-                                        <span class="like-count">0</span>
-                                    </button>
-                                </div>
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" required placeholder="Enter Your Email">
                             </div>
                             <div class="form-group">
-                                <div class="input-like-wrapper">
-                                    <div class="input-field-wrap">
-                                        <label for="message">Write Your Message Here</label>
-                                        <textarea id="message" name="message" required rows="5" placeholder="Enter Your Message"></textarea>
-                                    </div>
-                                    <button type="button" class="like-btn" id="like-message" aria-label="Like Message field" onclick="toggleLike(this)">
-                                        <i class="fas fa-thumbs-up"></i>
-                                        <span class="like-count">0</span>
-                                    </button>
-                                </div>
+                                <label for="message">Write Your Message Here</label>
+                                <textarea id="message" name="message" required rows="5" placeholder="Enter Your Message"></textarea>
                             </div>
                             <button type="submit" class="btn btn-submit">Submit Now</button>
                         </form>

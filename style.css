@@ -214,12 +214,20 @@ h1, h2, h3 {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding-top: var(--nav-height);
+    padding: calc(var(--nav-height) + 2rem) 1.5rem 3rem;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
 }
 
 .avatar-container {
@@ -515,9 +523,50 @@ h1, h2, h3 {
 
 
 /* Projects Section */
+.role-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.role-filter-btn {
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.role-filter-btn:hover,
+.role-filter-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.project-featured-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    z-index: 10;
+    letter-spacing: 0.03em;
+}
+
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     gap: 2.5rem;
 }
 
@@ -535,6 +584,8 @@ h1, h2, h3 {
     display: flex;
     flex-direction: column;
     height: 100%;
+    text-decoration: none;
+    color: inherit;
 }
 
 .project-card:hover {
@@ -611,7 +662,11 @@ h1, h2, h3 {
     margin-bottom: 0.2rem;
 }
 
-.project-card:hover .project-info h3 {
+.project-card:hover .project-info h3,
+.project-card:hover .project-info h3 a,
+.website-card:hover .website-info h3 a,
+.bootcamp-card:hover .bootcamp-info h3 a,
+.cert-card:hover .cert-info h3 a {
     color: var(--accent);
 }
 
@@ -692,6 +747,8 @@ h1, h2, h3 {
     flex-direction: column;
     height: 100%;
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
 }
 
 .cert-card:hover {
@@ -955,18 +1012,47 @@ h1, h2, h3 {
 @media (max-width: 968px) {
     .nav-links {
         display: none;
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 14, 0.97);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 1rem 2rem;
+        gap: 1.1rem;
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 999;
     }
-    
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .contact-btn {
+        display: none;
+    }
+
     .menu-toggle {
         display: block;
     }
-    
+
     .about-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .hero-title {
-        font-size: 3rem;
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .hero-cta .btn {
+        width: 100%;
+        max-width: 280px;
     }
 }
 
@@ -1628,6 +1714,8 @@ h1, h2, h3 {
     display: flex;
     flex-direction: column;
     height: 100%;
+    text-decoration: none;
+    color: inherit;
 }
 
 .bootcamp-card:hover {
@@ -1744,6 +1832,8 @@ h1, h2, h3 {
     display: flex;
     flex-direction: column;
     height: 100%;
+    text-decoration: none;
+    color: inherit;
 }
 
 .website-card:hover {

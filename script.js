@@ -23,7 +23,10 @@ const renderPortfolio = () => {
     // 1. Profile / Hero
     document.getElementById('logo-text').textContent = data.profile.logoName;
     document.getElementById('hero-name').textContent = data.profile.name;
-    document.getElementById('resume-link').href = data.profile.resumeLink;
+    const resumeLink = document.getElementById('resume-link');
+    const resumeDownloadLink = document.getElementById('resume-download-link');
+    if (resumeLink) resumeLink.href = data.profile.resumeLink;
+    if (resumeDownloadLink) resumeDownloadLink.href = data.profile.resumeLink;
     const avatarContainer = document.getElementById('avatar-root');
     if (data.profile.heroImg && data.profile.heroImg !== "") {
         avatarContainer.innerHTML = `<img src="${data.profile.heroImg}" alt="Profile" class="hero-avatar">`;
@@ -32,7 +35,7 @@ const renderPortfolio = () => {
     }
 
     // 2. About
-    document.getElementById('about-title').textContent = data.about.title;
+    document.getElementById('about-title').textContent = String(data.about.title || 'About Me').replace(/^A/i, '');
     document.getElementById('profile-img').src = data.profile.profileImg;
     const aboutList = document.getElementById('about-points');
     aboutList.innerHTML = data.about.points.map(point => `
@@ -77,61 +80,94 @@ const renderPortfolio = () => {
         </div>`;
     }).join('');
 
-    // 5. Projects
+    // 5. Projects (with role-track filter & separated Live Demo / GitHub links)
     const projectsGrid = document.getElementById('projects-grid');
-    projectsGrid.innerHTML = data.projects.map(project => `
-        <div class="project-card" ${project.link !== '#' ? `onclick="window.open('${project.link}', '_blank')"` : ''}>
-            <div class="project-number">${project.id}</div>
-            <div class="project-img-container">
-                <img src="${project.image}" alt="${project.title}" class="project-img">
-            </div>
-            <div class="project-info">
-                <h3>${project.title}</h3>
-                <p>${project.description}</p>
-                <div class="project-tags">
-                    ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+    const renderProjectsList = (roleFilter = 'all') => {
+        const list = roleFilter === 'all'
+            ? data.projects
+            : data.projects.filter(p => Array.isArray(p.roles) && p.roles.includes(roleFilter));
+        projectsGrid.innerHTML = list.map((project, idx) => {
+            const rawLive = project.liveDemo !== undefined ? project.liveDemo : (project.link && !project.link.includes('github.com') ? project.link : null);
+            const liveLink = rawLive && rawLive !== '#' ? rawLive : null;
+            const githubLink = project.github && project.github !== '#' ? project.github : null;
+            const mainLink = liveLink || githubLink || '#';
+            const displayNum = String(idx + 1).padStart(2, '0');
+            return `
+            <div class="project-card">
+                <div class="project-number">${displayNum}</div>
+                ${project.featuredBadge ? `<span class="project-featured-badge">${project.featuredBadge}</span>` : ''}
+                <a href="${mainLink}" target="_blank" rel="noopener noreferrer" class="project-img-container">
+                    <img src="${project.image}" alt="${project.title}" class="project-img">
+                </a>
+                <div class="project-info">
+                    <h3><a href="${mainLink}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">${project.title}</a></h3>
+                    <p>${project.description}</p>
+                    <div class="project-tags">
+                        ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+                    </div>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        ${liveLink ? `<a href="${liveLink}" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-external-link-alt"></i></a>` : ''}
+                        ${githubLink ? `<a href="${githubLink}" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">GitHub <i class="fab fa-github"></i></a>` : ''}
+                    </div>
                 </div>
-                ${project.link !== '#' ? `<a href="${project.link}" class="btn btn-outline" style="margin-top: 1.5rem" target="_blank" onclick="event.stopPropagation()">Learn More</a>` : ''}
             </div>
-        </div>
-    `).join('');
+        `}).join('');
+    };
+    renderProjectsList('all');
+
+    const roleFilterBtns = document.querySelectorAll('.role-filter-btn');
+    roleFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            roleFilterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProjectsList(btn.dataset.roleFilter || 'all');
+        });
+    });
 
     // 5b. Bootcamp
     const bootcampGrid = document.getElementById('bootcamp-grid');
     if (bootcampGrid && data.bootcamp) {
-        bootcampGrid.innerHTML = data.bootcamp.map(item => `
-            <div class="bootcamp-card" onclick="window.open('${item.link}', '_blank')">
-                <div class="bootcamp-img-container">
+        bootcampGrid.innerHTML = data.bootcamp.map(item => {
+            const hasLink = item.link && item.link !== '#';
+            return `
+            <div class="bootcamp-card">
+                <a href="${hasLink ? item.link : 'javascript:void(0)'}" ${hasLink ? 'target="_blank" rel="noopener noreferrer"' : ''} class="bootcamp-img-container">
                     <img src="${item.image}" alt="${item.title}" class="bootcamp-img">
-                </div>
+                </a>
                 <div class="bootcamp-info">
-                    <h3>${item.title}</h3>
+                    <h3><a href="${hasLink ? item.link : 'javascript:void(0)'}" ${hasLink ? 'target="_blank" rel="noopener noreferrer"' : ''} style="color: inherit; text-decoration: none;">${item.title}</a></h3>
                     <p>${item.description}</p>
-                    <a href="${item.link}" class="view-project-link" target="_blank" onclick="event.stopPropagation()">
+                    ${hasLink ? `<a href="${item.link}" class="view-project-link" target="_blank" rel="noopener noreferrer">
                         View Project <i class="fas fa-external-link-alt"></i>
-                    </a>
+                    </a>` : ''}
                 </div>
             </div>
-        `).join('');
+        `}).join('');
     }
 
     // 5c. Websites
     const websitesGrid = document.getElementById('websites-grid');
     if (websitesGrid && data.websites) {
-        websitesGrid.innerHTML = data.websites.map(item => `
-            <div class="website-card" onclick="window.open('${item.link}', '_blank')">
-                <div class="website-img-container">
+        websitesGrid.innerHTML = data.websites.map(item => {
+            const rawLive = item.link && item.link !== '#' && !item.link.includes('github.com') ? item.link : null;
+            const liveLink = rawLive;
+            const githubLink = item.github && item.github !== '#' ? item.github : null;
+            const mainLink = liveLink || githubLink || '#';
+            return `
+            <div class="website-card">
+                <a href="${mainLink}" target="_blank" rel="noopener noreferrer" class="website-img-container">
                     <img src="${item.image}" alt="${item.title}" class="website-img">
-                </div>
+                </a>
                 <div class="website-info">
-                    <h3>${item.title}</h3>
+                    <h3><a href="${mainLink}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">${item.title}</a></h3>
                     <p>${item.description}</p>
-                    <a href="${item.link}" class="view-project-link" target="_blank" onclick="event.stopPropagation()">
-                        Visit Site <i class="fas fa-external-link-alt"></i>
-                    </a>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        ${liveLink ? `<a href="${liveLink}" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-external-link-alt"></i></a>` : ''}
+                        ${githubLink ? `<a href="${githubLink}" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;" target="_blank" rel="noopener noreferrer">GitHub <i class="fab fa-github"></i></a>` : ''}
+                    </div>
                 </div>
             </div>
-        `).join('');
+        `}).join('');
     }
 
     // 6. Certifications
@@ -154,22 +190,22 @@ const renderPortfolio = () => {
         certsGrid.innerHTML = certs.map(cert => {
             const hasValidLink = cert.link && cert.link !== '#';
             return `
-                <div class="cert-card" ${hasValidLink ? `onclick="window.open('${cert.link}', '_blank')"` : ''}>
-                    <div class="cert-img-container">
+                <div class="cert-card">
+                    ${hasValidLink ? `<a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="cert-img-container">` : `<div class="cert-img-container">`}
                         <img src="${cert.image}" alt="${cert.title}" class="cert-img"
                              onerror="this.onerror=null; this.src='https://placehold.co/400x220/1a0a0a/e84393?text=Certificate';">
-                    </div>
+                    ${hasValidLink ? `</a>` : `</div>`}
                     <div class="cert-info">
                         <div class="cert-header">
                             <i class="fas fa-certificate accent-text"></i>
                             <span class="cert-date">${cert.date}</span>
                         </div>
-                        <h3>${cert.title}</h3>
+                        <h3>${hasValidLink ? `<a href="${cert.link}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">${cert.title}</a>` : cert.title}</h3>
                         <p class="issuer">${cert.issuer}</p>
                         ${hasValidLink ? `
-                            <a href="${cert.link}" class="view-cert" target="_blank" onclick="event.stopPropagation()">View Credential <i class="fas fa-external-link-alt"></i></a>
+                            <a href="${cert.link}" class="view-cert" target="_blank" rel="noopener noreferrer">View Credential <i class="fas fa-external-link-alt"></i></a>
                         ` : `
-                            <a href="javascript:void(0)" class="view-cert no-link" onclick="event.stopPropagation(); alert('No credential link provided for this certification.')">No Credential Link <i class="fas fa-link-slash"></i></a>
+                            <a href="javascript:void(0)" class="view-cert no-link" onclick="alert('No credential link provided for this certification.')">No Credential Link <i class="fas fa-link-slash"></i></a>
                         `}
                     </div>
                 </div>
@@ -227,18 +263,28 @@ const renderPortfolio = () => {
                 <i class="fas fa-map-marker-alt detail-icon"></i>
                 <span>${data.contact.address}</span>
             </div>
+            <div class="contact-detail-item">
+                <i class="fas fa-file-pdf detail-icon"></i>
+                <a href="${data.profile.resumeLink}" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+                <span style="opacity:0.4;">|</span>
+                <a href="${data.profile.resumeLink}" download="Reddy_Kiranmayi_Resume.pdf">Download</a>
+            </div>
         </div>
     `;
 
-    // 8. Footer
+    // 8. Footer (only render valid non-placeholder social links)
     const footerContent = document.getElementById('footer-content');
+    const socialItems = [
+        { url: data.social.linkedin, icon: 'fab fa-linkedin-in', label: 'LinkedIn' },
+        { url: data.social.github, icon: 'fab fa-github', label: 'GitHub' },
+        { url: data.social.twitter, icon: 'fab fa-twitter', label: 'Twitter' },
+        { url: data.social.instagram, icon: 'fab fa-instagram', label: 'Instagram' },
+        { url: data.social.email ? `mailto:${data.social.email}` : null, icon: 'fas fa-envelope', label: 'Email' },
+    ].filter(s => s.url && s.url !== '#');
     footerContent.innerHTML = `
         <div class="footer-social-wrapper">
             <div class="footer-social-links">
-                <a href="${data.social.linkedin}" target="_blank" class="social-circle"><i class="fab fa-linkedin-in"></i></a>
-                <a href="${data.social.github}" target="_blank" class="social-circle"><i class="fab fa-github"></i></a>
-                <a href="${data.social.twitter}" target="_blank" class="social-circle"><i class="fab fa-twitter"></i></a>
-                <a href="${data.social.instagram}" target="_blank" class="social-circle"><i class="fab fa-instagram"></i></a>
+                ${socialItems.map(s => `<a href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${s.label}" class="social-circle"><i class="${s.icon}"></i></a>`).join('')}
             </div>
             <p class="copyright-text">&copy; ${new Date().getFullYear()} ${data.profile.name}. All rights reserved.</p>
         </div>
@@ -769,7 +815,6 @@ window.resetCertificatesToDefault = () => {
 document.addEventListener('DOMContentLoaded', () => {
     renderPortfolio();
     initParticles();
-    trackVisitor();
     initSecretDashboard();
 });
 
@@ -777,9 +822,14 @@ document.addEventListener('DOMContentLoaded', () => {
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-if (menuToggle) {
+if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
     });
 }
 
